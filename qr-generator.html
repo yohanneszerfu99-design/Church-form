@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Visitor Sign-In</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --ink: #1a1a18; --ink-light: #6b6b63; --ink-xlight: #b0b0a6;
+    --paper: #faf9f6; --paper-warm: #f2f0ea;
+    --accent: #c4622d; --accent-light: #f5e9e1;
+    --border: rgba(26,26,24,0.12); --border-strong: rgba(26,26,24,0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
+  .top-bar { background: var(--ink); padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .top-bar .logo { font-family: 'DM Serif Display', serif; color: var(--paper); font-size: 1.2rem; }
+  .top-bar .tag { font-size: 0.72rem; color: rgba(250,249,246,0.5); letter-spacing: 0.08em; text-transform: uppercase; }
+  .main { max-width: 700px; margin: 0 auto; padding: 3rem 1.5rem; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.4rem; }
+  .subtitle { color: var(--ink-light); font-size: 0.92rem; margin-bottom: 2.5rem; }
+  .card {
+    background: white; border: 1px solid var(--border-strong);
+    border-radius: 14px; padding: 1.75rem; margin-bottom: 1.25rem;
+  }
+  .card-title { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-xlight); margin-bottom: 1.2rem; }
+  label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.4rem; }
+  input[type="text"], input[type="url"] {
+    width: 100%; padding: 0.75rem 1rem;
+    background: var(--paper); border: 1.5px solid var(--border-strong);
+    border-radius: 10px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--ink);
+    transition: border-color 0.2s;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  .btn {
+    padding: 0.7rem 1.5rem; border-radius: 9px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; transition: all 0.15s; border: none;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #b3561f; }
+  .btn-outline {
+    background: white; color: var(--ink-light);
+    border: 1.5px solid var(--border-strong);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-row { display: flex; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+
+  #qr-output { display: none; }
+  .qr-center { text-align: center; padding: 1rem 0; }
+  #qrcode { display: inline-block; padding: 16px; background: white; border: 1px solid var(--border); border-radius: 12px; }
+  .qr-label { font-size: 0.8rem; color: var(--ink-light); margin-top: 0.75rem; }
+
+  .url-display {
+    background: var(--paper-warm); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 1rem;
+    font-size: 0.82rem; color: var(--ink-light);
+    word-break: break-all; margin-bottom: 1rem;
+  }
+
+  .step { display: flex; gap: 14px; margin-bottom: 1.1rem; align-items: flex-start; }
+  .step-num {
+    min-width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 500;
+  }
+  .step-text { font-size: 0.88rem; color: var(--ink-light); line-height: 1.55; }
+  .step-text strong { color: var(--ink); }
+  code {
+    font-family: 'Courier New', monospace; font-size: 0.8rem;
+    background: var(--paper-warm); padding: 2px 6px; border-radius: 4px;
+    color: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo">Visitor Sign-In</div>
+  <div class="tag">Admin Tools</div>
+</div>
+
+<div class="main">
+  <h1>QR Code Generator</h1>
+  <p class="subtitle">Generate a scannable QR code that takes visitors directly to your sign-in form.</p>
+
+  <!-- STEP 1: Generate QR -->
+  <div class="card">
+    <div class="card-title">Step 1 — Enter your form URL</div>
+    <label for="form-url">Form URL (where you hosted form.html)</label>
+    <input type="url" id="form-url" placeholder="https://yoursite.com/form.html" />
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="generateQR()">Generate QR Code</button>
+    </div>
+  </div>
+
+  <!-- QR OUTPUT -->
+  <div class="card" id="qr-output">
+    <div class="card-title">Your QR Code</div>
+    <div class="url-display" id="url-shown"></div>
+    <div class="qr-center">
+      <div id="qrcode"></div>
+      <div class="qr-label">Scan to open the visitor sign-in form</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="downloadQR()">Download PNG</button>
+      <button class="btn btn-outline" onclick="printQR()">Print</button>
+    </div>
+  </div>
+
+  <!-- SETUP GUIDE -->
+  <div class="card">
+    <div class="card-title">Setup Guide — How to get this working</div>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <strong>Create a Google Spreadsheet.</strong><br>
+        Go to <a href="https://sheets.new" target="_blank">sheets.new</a> and create a new blank spreadsheet. Keep the tab named "Sheet1" for now.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <strong>Open the Apps Script editor.</strong><br>
+        In your spreadsheet, click <strong>Extensions → Apps Script</strong>. Delete any default code.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <strong>Paste the backend code.</strong><br>
+        Open <code>Code.gs</code> from the downloaded files, copy all the code, and paste it into the Apps Script editor.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">
+        <strong>Deploy as a Web App.</strong><br>
+        Click <strong>Deploy → New deployment</strong>. Set type to <strong>Web app</strong>, execute as <strong>Me</strong>, access to <strong>Anyone</strong>. Copy the Web App URL.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-text">
+        <strong>Paste the URL into form.html.</strong><br>
+        Open <code>form.html</code> and replace <code>YOUR_GOOGLE_APPS_SCRIPT_URL_HERE</code> with the URL you copied.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-text">
+        <strong>Host the form.</strong><br>
+        Upload <code>form.html</code> to any web host — GitHub Pages (free), Netlify (free), your own server, or even Google Drive (publish to web). Copy the public URL.
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-text">
+        <strong>Generate & print your QR code.</strong><br>
+        Paste the form URL above, generate the QR code, download it, and print it out for your lobby or reception area.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let qrInstance = null;
+
+  function generateQR() {
+    const url = document.getElementById('form-url').value.trim();
+    if (!url) { alert('Please enter the form URL first.'); return; }
+    if (!url.startsWith('http')) { alert('Please enter a full URL starting with https://'); return; }
+
+    document.getElementById('url-shown').textContent = url;
+    const container = document.getElementById('qrcode');
+    container.innerHTML = '';
+
+    qrInstance = new QRCode(container, {
+      text: url,
+      width: 220,
+      height: 220,
+      colorDark: '#1a1a18',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H,
+    });
+
+    document.getElementById('qr-output').style.display = 'block';
+    document.getElementById('qr-output').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function downloadQR() {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (!canvas) { alert('Generate a QR code first.'); return; }
+
+    // Add white padding canvas
+    const pad = 20;
+    const out = document.createElement('canvas');
+    out.width  = canvas.width  + pad * 2;
+    out.height = canvas.height + pad * 2;
+    const ctx = out.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(canvas, pad, pad);
+
+    const link = document.createElement('a');
+    link.download = 'visitor-qr-code.png';
+    link.href = out.toDataURL('image/png');
+    link.click();
+  }
+
+  function printQR() {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (!canvas) { alert('Generate a QR code first.'); return; }
+    const url = document.getElementById('form-url').value;
+    const win = window.open('', '_blank');
+    win.document.write(`
+      <html><head><title>Visitor Sign-In QR</title>
+      <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: white; }
+        h2 { font-size: 28px; margin-bottom: 8px; }
+        p { color: #888; font-size: 14px; margin-bottom: 24px; }
+        img { border: 1px solid #eee; padding: 16px; border-radius: 12px; }
+        small { margin-top: 12px; font-size: 11px; color: #ccc; word-break: break-all; max-width: 280px; text-align: center; }
+      </style></head><body>
+      <h2>Visitor Sign-In</h2>
+      <p>Scan the QR code below to check in</p>
+      <img src="${canvas.toDataURL()}" width="240" height="240"/>
+      <small>${url}</small>
+      <script>window.onload = () => window.print();<\/script>
+      </body></html>
+    `);
+    win.document.close();
+  }
+</script>
+</body>
+</html>

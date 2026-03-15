@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calgary Kidanemehret Ethiopian Orthodox Tewahdo Church</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #9a7c3a;
+  --gold-light: #f5eedc;
+  --gold-mid: #c9a84c;
+  --ink: #1c1a14;
+  --ink-med: #4a4535;
+  --ink-light: #7a7260;
+  --ink-xlight: #b5ae9a;
+  --paper: #fdfbf6;
+  --paper-warm: #f5f0e5;
+  --paper-deep: #ede8d9;
+  --border: rgba(154,124,58,0.18);
+  --border-strong: rgba(154,124,58,0.32);
+  --success: #2d5a3d;
+  --success-bg: #eaf4ee;
+  --red: #8b2020;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
+
+.church-header {
+  background: linear-gradient(160deg, #1c1a14 0%, #2e2a1c 100%);
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.church-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(154,124,58,0.07)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+}
+.cross-icon { display: block; margin: 0 auto 1rem; width: 44px; height: 44px; position: relative; z-index: 1; }
+.church-name { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: #f5eedc; line-height: 1.25; position: relative; z-index: 1; max-width: 340px; margin: 0 auto; }
+.church-sub { font-size: 0.7rem; color: var(--gold-mid); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.6rem; position: relative; z-index: 1; }
+.gold-rule { width: 60px; height: 1px; background: var(--gold-mid); margin: 1rem auto 0; position: relative; z-index: 1; }
+
+.form-wrap { max-width: 560px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+.section-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 2rem 0 1rem; display: flex; align-items: center; gap: 10px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.field-group { margin-bottom: 1rem; }
+label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--ink-med); margin-bottom: 0.38rem; letter-spacing: 0.01em; }
+label .req { color: var(--red); margin-left: 2px; }
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+  width: 100%; padding: 0.7rem 0.9rem;
+  background: white; border: 1.5px solid var(--border-strong);
+  border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(154,124,58,0.12); }
+input::placeholder { color: var(--ink-xlight); }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7260' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px; cursor: pointer; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+.service-grid { display: flex; flex-direction: column; gap: 10px; }
+.service-btn { width: 100%; padding: 1rem 1.1rem; background: white; border: 1.5px solid var(--border-strong); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--ink-med); cursor: pointer; transition: all 0.18s; text-align: left; display: flex; align-items: center; gap: 12px; }
+.service-btn .svc-icon { width: 34px; height: 34px; min-width: 34px; border-radius: 50%; background: var(--paper-warm); display: flex; align-items: center; justify-content: center; transition: background 0.18s; }
+.service-btn .svc-name { font-weight: 500; font-size: 0.88rem; color: var(--ink); }
+.service-btn .svc-desc { font-size: 0.72rem; color: var(--ink-light); margin-top: 1px; }
+.service-btn:hover { border-color: var(--gold); background: var(--gold-light); }
+.service-btn.active { border-color: var(--gold); background: var(--gold-light); }
+.service-btn.active .svc-icon { background: var(--gold-mid); }
+
+.gender-row { display: flex; gap: 8px; }
+.gender-btn { flex: 1; padding: 0.6rem; background: white; border: 1.5px solid var(--border-strong); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500; color: var(--ink-med); cursor: pointer; transition: all 0.15s; text-align: center; }
+.gender-btn:hover { border-color: var(--gold); }
+.gender-btn.active { border-color: var(--gold); background: var(--gold-light); color: var(--gold); }
+
+.svc-section { display: none; }
+.svc-section.visible { display: block; }
+
+.consent-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 1.75rem; padding: 1rem 1.1rem; background: var(--paper-warm); border: 1px solid var(--border); border-radius: 10px; }
+.consent-row input[type="checkbox"] { width: 17px; height: 17px; min-width: 17px; border-radius: 4px; border: 1.5px solid var(--border-strong); appearance: none; -webkit-appearance: none; cursor: pointer; margin-top: 1px; background: white; transition: all 0.15s; }
+.consent-row input[type="checkbox"]:checked { background: var(--gold); border-color: var(--gold); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l2.8 3L9 1' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+.consent-row label { font-size: 0.75rem; color: var(--ink-light); font-weight: 400; margin-bottom: 0; line-height: 1.55; cursor: pointer; }
+
+.submit-btn { width: 100%; margin-top: 1.5rem; padding: 0.95rem; background: var(--gold); color: white; border: none; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em; }
+.submit-btn:hover { background: #7d6228; transform: translateY(-1px); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn:disabled { background: var(--ink-xlight); cursor: not-allowed; transform: none; }
+
+.error-msg { color: var(--red); font-size: 0.74rem; margin-top: 0.28rem; display: none; }
+.has-error > input, .has-error > select, .has-error > textarea { border-color: var(--red) !important; }
+.has-error .error-msg { display: block; }
+
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#success-screen { display: none; text-align: center; padding: 3.5rem 1.5rem; }
+.success-icon { width: 70px; height: 70px; background: var(--success-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+#success-screen h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+#success-screen p { color: var(--ink-light); font-size: 0.88rem; line-height: 1.6; }
+.submit-another { display: inline-block; margin-top: 1.5rem; padding: 0.6rem 1.5rem; border: 1.5px solid var(--border-strong); border-radius: 8px; background: white; color: var(--ink-light); font-family: 'Inter', sans-serif; font-size: 0.82rem; cursor: pointer; transition: all 0.15s; }
+.submit-another:hover { border-color: var(--gold); color: var(--gold); }
+.footer-note { text-align: center; padding: 1rem; font-size: 0.7rem; color: var(--ink-xlight); }
+</style>
+</head>
+<body>
+
+<div class="church-header">
+  <svg class="cross-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="22" y1="4" x2="22" y2="40" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="8"  y1="14" x2="36" y2="14" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="13" y1="22" x2="31" y2="22" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+  <div class="church-name">Calgary Kidanemehret<br>Ethiopian Orthodox<br>Tewahdo Church</div>
+  <div class="church-sub">Service Request Form</div>
+  <div class="gold-rule"></div>
+</div>
+
+<div class="form-wrap">
+
+  <div id="success-screen">
+    <div class="success-icon">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="17" fill="#eaf4ee"/><path d="M9 17.5l5 5 11-10" stroke="#2d5a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Request Submitted</h2>
+    <p>Your request has been received.<br>The church office will be in touch with you soon.</p>
+    <button class="submit-another" onclick="resetForm()">Submit another request</button>
+  </div>
+
+  <form id="main-form" novalidate>
+
+    <div class="section-label">Personal Information</div>
+    <div class="two-col">
+      <div class="field-group" id="fg-first">
+        <label for="first_name">First Name <span class="req">*</span></label>
+        <input type="text" id="first_name" placeholder="First name" autocomplete="given-name">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="field-group" id="fg-last">
+        <label for="last_name">Last Name <span class="req">*</span></label>
+        <input type="text" id="last_name" placeholder="Last name" autocomplete="family-name">
+        <div class="error-msg">Required</div>
+      </div>
+    </div>
+    <div class="field-group" id="fg-email">
+      <label for="email">Email Address <span class="req">*</span></label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+      <div class="error-msg">Please enter a valid email</div>
+    </div>
+    <div class="field-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" placeholder="+1 (403) 000-0000" autocomplete="tel">
+    </div>
+
+    <div class="section-label">Service Type</div>
+    <div class="field-group" id="fg-service">
+      <div class="service-grid">
+        <button type="button" class="service-btn" data-svc="membership" onclick="selectService(this)">
+          <div class="svc-icon">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><circle cx="8.5" cy="5.5" r="3" stroke="#9a7c3a" stroke-width="1.4"/><path d="M2 15c0-3.59 2.91-6.5 6.5-6.5S15 11.41 15 15" stroke="#9a7c3a" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="svc-name">Membership Request</div>
+            <div class="svc-desc">Register as a church member</div>
+          </div>
+        </button>
+        <button type="button" class="service-btn" data-svc="baptism" onclick="selectService(this)">
+          <div class="svc-icon">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><path d="M8.5 2v3M5 8.5c0-1.93 1.57-3.5 3.5-3.5S12 6.57 12 8.5c0 2.5-3.5 6.5-3.5 6.5S5 11 5 8.5z" stroke="#9a7c3a" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="svc-name">Baptism Request</div>
+            <div class="svc-desc">Schedule a baptism for a child</div>
+          </div>
+        </button>
+        <button type="button" class="service-btn" data-svc="certificate" onclick="selectService(this)">
+          <div class="svc-icon">
+            <svg width="17" height="17" viewBox="0 0 17 17" fill="none"><rect x="2.5" y="2.5" width="12" height="12" rx="2" stroke="#9a7c3a" stroke-width="1.4"/><path d="M5 6.5h7M5 9h5M5 11.5h3" stroke="#9a7c3a" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="svc-name">Baptism Certificate Request</div>
+            <div class="svc-desc">Request a copy of a baptism certificate</div>
+          </div>
+        </button>
+      </div>
+      <input type="hidden" id="service_type">
+      <div class="error-msg">Please select a service type</div>
+    </div>
+
+    <!-- MEMBERSHIP -->
+    <div id="sec-membership" class="svc-section">
+      <div class="section-label">Membership Details</div>
+      <div class="field-group" id="fg-m-baptism">
+        <label for="m_baptism_name">Baptism Name <span class="req">*</span></label>
+        <input type="text" id="m_baptism_name" placeholder="Ethiopian baptism name">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="field-group">
+        <label for="m_godparent">Godfather / Godmother Name</label>
+        <input type="text" id="m_godparent" placeholder="Full name of godparent">
+      </div>
+      <div class="field-group" id="fg-m-gender">
+        <label>Gender <span class="req">*</span></label>
+        <div class="gender-row">
+          <button type="button" class="gender-btn" data-val="Male" onclick="selectGender(this,'membership')">Male</button>
+          <button type="button" class="gender-btn" data-val="Female" onclick="selectGender(this,'membership')">Female</button>
+        </div>
+        <input type="hidden" id="m_gender">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="m_country_birth">Country of Birth</label>
+          <input type="text" id="m_country_birth" placeholder="e.g. Ethiopia">
+        </div>
+        <div class="field-group">
+          <label for="m_nationality">Nationality</label>
+          <input type="text" id="m_nationality" placeholder="e.g. Ethiopian">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="m_dob">Date of Birth</label>
+        <input type="date" id="m_dob">
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="m_church">Baptizing Church</label>
+          <input type="text" id="m_church" placeholder="Church name">
+        </div>
+        <div class="field-group">
+          <label for="m_priest">Baptizing Priest</label>
+          <input type="text" id="m_priest" placeholder="Priest name">
+        </div>
+      </div>
+    </div>
+
+    <!-- BAPTISM -->
+    <div id="sec-baptism" class="svc-section">
+      <div class="section-label">Baptism Details</div>
+      <div class="field-group" id="fg-b-child">
+        <label for="b_child_name">Child's Full Name <span class="req">*</span></label>
+        <input type="text" id="b_child_name" placeholder="Child's full name">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="b_father_name">Father's Name</label>
+          <input type="text" id="b_father_name" placeholder="Father's full name">
+        </div>
+        <div class="field-group">
+          <label for="b_mother_name">Mother's Name</label>
+          <input type="text" id="b_mother_name" placeholder="Mother's full name">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="b_godparent">Godfather / Godmother Name</label>
+        <input type="text" id="b_godparent" placeholder="Full name of godparent">
+      </div>
+      <div class="field-group" id="fg-b-gender">
+        <label>Child's Gender <span class="req">*</span></label>
+        <div class="gender-row">
+          <button type="button" class="gender-btn" data-val="Male" onclick="selectGender(this,'baptism')">Male</button>
+          <button type="button" class="gender-btn" data-val="Female" onclick="selectGender(this,'baptism')">Female</button>
+        </div>
+        <input type="hidden" id="b_gender">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="b_country_birth">Country of Birth</label>
+          <input type="text" id="b_country_birth" placeholder="e.g. Canada">
+        </div>
+        <div class="field-group">
+          <label for="b_nationality">Nationality</label>
+          <input type="text" id="b_nationality" placeholder="e.g. Canadian">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="b_dob">Date of Birth</label>
+        <input type="date" id="b_dob">
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="b_church">Baptizing Church</label>
+          <input type="text" id="b_church" placeholder="Church name">
+        </div>
+        <div class="field-group">
+          <label for="b_priest">Baptizing Priest</label>
+          <input type="text" id="b_priest" placeholder="Priest name">
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATE -->
+    <div id="sec-certificate" class="svc-section">
+      <div class="section-label">Certificate Request Details</div>
+      <div class="field-group" id="fg-c-child">
+        <label for="c_child_name">Child's Full Name <span class="req">*</span></label>
+        <input type="text" id="c_child_name" placeholder="Child's full name">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="c_father_first">Father's First Name</label>
+          <input type="text" id="c_father_first" placeholder="First name">
+        </div>
+        <div class="field-group">
+          <label for="c_father_last">Father's Last Name</label>
+          <input type="text" id="c_father_last" placeholder="Last name">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="c_mother_first">Mother's First Name</label>
+          <input type="text" id="c_mother_first" placeholder="First name">
+        </div>
+        <div class="field-group">
+          <label for="c_mother_last">Mother's Last Name</label>
+          <input type="text" id="c_mother_last" placeholder="Last name">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="c_godparent">Godfather / Godmother Name</label>
+        <input type="text" id="c_godparent" placeholder="Full name of godparent">
+      </div>
+      <div class="field-group" id="fg-c-gender">
+        <label>Child's Gender <span class="req">*</span></label>
+        <div class="gender-row">
+          <button type="button" class="gender-btn" data-val="Male" onclick="selectGender(this,'certificate')">Male</button>
+          <button type="button" class="gender-btn" data-val="Female" onclick="selectGender(this,'certificate')">Female</button>
+        </div>
+        <input type="hidden" id="c_gender">
+        <div class="error-msg">Required</div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="c_country_birth">Country of Birth</label>
+          <input type="text" id="c_country_birth" placeholder="e.g. Canada">
+        </div>
+        <div class="field-group">
+          <label for="c_nationality">Nationality</label>
+          <input type="text" id="c_nationality" placeholder="e.g. Canadian">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="c_dob">Date of Birth</label>
+          <input type="date" id="c_dob">
+        </div>
+        <div class="field-group">
+          <label for="c_date_baptism">Date of Baptism</label>
+          <input type="date" id="c_date_baptism">
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field-group">
+          <label for="c_church">Baptizing Church</label>
+          <input type="text" id="c_church" placeholder="Church name">
+        </div>
+        <div class="field-group">
+          <label for="c_priest">Baptizing Priest</label>
+          <input type="text" id="c_priest" placeholder="Priest name">
+        </div>
+      </div>
+    </div>
+
+    <div id="form-footer" style="display:none;">
+      <div class="consent-row">
+        <input type="checkbox" id="consent">
+        <label for="consent">I confirm the information provided is accurate and consent to it being recorded by Calgary Kidanemehret Ethiopian Orthodox Tewahdo Church for service processing purposes.</label>
+      </div>
+      <button type="submit" class="submit-btn" id="submit-btn">Submit Request</button>
+    </div>
+
+  </form>
+</div>
+
+<div class="footer-note">Calgary Kidanemehret Ethiopian Orthodox Tewahdo Church · Secured Form</div>
+
+<script>
+const APPS_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+
+let currentService = null;
+const genderState = { membership: '', baptism: '', certificate: '' };
+
+function selectService(btn) {
+  document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentService = btn.dataset.svc;
+  document.getElementById('service_type').value = currentService;
+  document.getElementById('fg-service').classList.remove('has-error');
+  ['membership','baptism','certificate'].forEach(s => {
+    document.getElementById('sec-' + s).classList.toggle('visible', s === currentService);
+  });
+  document.getElementById('form-footer').style.display = 'block';
+  setTimeout(() => document.getElementById('sec-' + currentService).scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+function selectGender(btn, svc) {
+  btn.closest('.gender-row').querySelectorAll('.gender-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  genderState[svc] = btn.dataset.val;
+  document.getElementById(svc[0] + '_gender').value = btn.dataset.val;
+  const fgMap = { membership: 'fg-m-gender', baptism: 'fg-b-gender', certificate: 'fg-c-gender' };
+  document.getElementById(fgMap[svc]).classList.remove('has-error');
+}
+
+function v(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+function setErr(id, bad) { const el = document.getElementById(id); if (el) el.classList.toggle('has-error', bad); return bad; }
+
+function validate() {
+  let err = false;
+  err = setErr('fg-first', !v('first_name')) || err;
+  err = setErr('fg-last',  !v('last_name'))  || err;
+  err = setErr('fg-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) || err;
+  err = setErr('fg-service', !currentService) || err;
+  if (currentService === 'membership') {
+    err = setErr('fg-m-baptism', !v('m_baptism_name')) || err;
+    err = setErr('fg-m-gender',  !genderState.membership) || err;
+  }
+  if (currentService === 'baptism') {
+    err = setErr('fg-b-child',  !v('b_child_name')) || err;
+    err = setErr('fg-b-gender', !genderState.baptism) || err;
+  }
+  if (currentService === 'certificate') {
+    err = setErr('fg-c-child',  !v('c_child_name')) || err;
+    err = setErr('fg-c-gender', !genderState.certificate) || err;
+  }
+  return !err;
+}
+
+function buildPayload() {
+  const base = { timestamp: new Date().toISOString(), service_type: currentService, first_name: v('first_name'), last_name: v('last_name'), email: v('email'), phone: v('phone') };
+  if (currentService === 'membership')   return { ...base, baptism_name: v('m_baptism_name'), godparent: v('m_godparent'), gender: v('m_gender'), country_birth: v('m_country_birth'), nationality: v('m_nationality'), dob: v('m_dob'), church: v('m_church'), priest: v('m_priest') };
+  if (currentService === 'baptism')      return { ...base, child_name: v('b_child_name'), father_name: v('b_father_name'), mother_name: v('b_mother_name'), godparent: v('b_godparent'), gender: v('b_gender'), country_birth: v('b_country_birth'), nationality: v('b_nationality'), dob: v('b_dob'), church: v('b_church'), priest: v('b_priest') };
+  if (currentService === 'certificate')  return { ...base, child_name: v('c_child_name'), father_first: v('c_father_first'), father_last: v('c_father_last'), mother_first: v('c_mother_first'), mother_last: v('c_mother_last'), godparent: v('c_godparent'), gender: v('c_gender'), country_birth: v('c_country_birth'), nationality: v('c_nationality'), dob: v('c_dob'), date_baptism: v('c_date_baptism'), church: v('c_church'), priest: v('c_priest') };
+}
+
+document.getElementById('main-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!validate()) { document.querySelector('.has-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Submitting…';
+  try {
+    await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildPayload()) });
+    document.getElementById('main-form').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch {
+    btn.disabled = false;
+    btn.textContent = 'Submit Request';
+    alert('Submission failed. Please check your connection and try again.');
+  }
+});
+
+function resetForm() {
+  document.getElementById('main-form').reset();
+  document.querySelectorAll('.service-btn,.gender-btn').forEach(b => b.classList.remove('active'));
+  ['sec-membership','sec-baptism','sec-certificate'].forEach(id => document.getElementById(id).classList.remove('visible'));
+  document.getElementById('form-footer').style.display = 'none';
+  document.getElementById('service_type').value = '';
+  Object.keys(genderState).forEach(k => genderState[k] = '');
+  ['m_gender','b_gender','c_gender'].forEach(id => document.getElementById(id).value = '');
+  currentService = null;
+  document.getElementById('main-form').style.display = 'block';
+  document.getElementById('success-screen').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
